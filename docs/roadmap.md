@@ -12,13 +12,15 @@ This tracker separates recorded accomplishments from planned work. Check an item
 - [x] Inventoried the dedicated Ubuntu mini PC
 - [x] Performed software cleanup, package upgrade, package-integrity checks and reboot
 - [x] Completed and verified SCP file transfer
+- [x] Verified department-based access restrictions with allowed and denied operations
+- [x] Verified Wi-Fi status, DHCP default route, gateway/external IPv4 pings and DNS lookup
 
 ## Upcoming / verification required
 
 | Lab | Deliverable / completion evidence |
 |---|---|
 | Backup restore | Separate restored copy verified against backup |
-| Networking | Sanitized interface, route, DNS and HTTPS test; reservation check if applied |
+| Networking follow-up | Interface, route, pings and DNS already verified; HTTPS test and reservation check if applied remain |
 | Host administration | Process, service, resource and log baseline |
 | Secure SSH | Verified key-based login, scoped firewall and post-hardening reconnect |
 | Docker Engine | Running local test container and successful HTTP request |
