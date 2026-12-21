@@ -38,13 +38,33 @@ For a regular file, mode 640 means:
 
 Expected permission display: `-rw-r-----`. Directories have different traversal requirements: execute permission permits traversal.
 
+## Actual access-control test (December 2026)
+
+The following command and output excerpts are transcribed from a saved terminal screenshot; the shell prompt is omitted to protect host/account identifiers. The test accounts and lab paths are preserved.
+
+```console
+$ sudo -u bob ls /srv/homelab/it
+ls: cannot open directory '/srv/homelab/it': Permission denied
+$ sudo -u bob touch /srv/homelab/finance/bob.txt
+$ sudo -u alice ls /srv/homelab/finance
+ls: cannot open directory '/srv/homelab/finance': Permission denied
+```
+
+| Test | Observed result | Interpretation |
+|---|---|---|
+| Bob lists IT directory | Permission denied | Cross-department access is blocked |
+| Bob creates a file in Finance | Command returned without an error | Allowed operation; file existence can be independently checked with `ls -l` |
+| Alice lists Finance directory | Permission denied | Cross-department access is blocked |
+
+These access-denied responses were **expected validation results**, not faults requiring permissions to be relaxed. They demonstrate least privilege and testing as a non-administrative user. The exact group membership and permission-setting commands are not visible in this screenshot.
+
 ## Verification and outcome
 
-The permission exercise was completed, and the directory tree was checked to show the configuration file and its backup. This is a summary of the recorded exercise; raw terminal output is not published here.
+The permission exercise was completed, and the directory tree was checked to show the configuration file and its backup. This foundational exercise was confirmed in the lab notes; selected later access-control outputs are reproduced above.
 
 ## Skills demonstrated
 
-Linux CLI, filesystem navigation, file management, permissions, directory organization and package installation.
+Linux CLI, filesystem navigation, file management, permissions, directory organization, package installation, least privilege and multi-user access-control testing.
 
 ## Evidence to capture next
 
