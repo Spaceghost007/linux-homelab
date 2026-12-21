@@ -24,7 +24,19 @@ flowchart LR
 | [Configuration-file backup](projects/02-configuration-backup.md) | Completed: copy and location verification | File management, backup organization |
 | [Ubuntu filesystem recovery](projects/03-ubuntu-recovery.md) | Completed | Troubleshooting, boot recovery |
 | [Mini PC inventory and maintenance](projects/04-mini-pc-inventory-maintenance.md) | Completed | System inventory, APT, package integrity, reboot validation |
-| [SSH/SCP and networking](projects/05-ssh-scp-and-networking.md) | SCP verified; hardening in progress | Secure file transfer, remote access, DHCP concepts |
+| [SSH/SCP and networking](projects/05-ssh-scp-and-networking.md) | SCP and network checks verified; hardening in progress | Secure file transfer, DNS, connectivity, DHCP |
+
+## Featured troubleshooting and validation
+
+These project write-ups now include selected actual command outputs and errors transcribed from saved lab screenshots.
+
+| Case | Evidence | Outcome |
+|---|---|---|
+| [Ubuntu boot recovery](projects/03-ubuntu-recovery.md) | Filesystem inconsistency, `fsck` status 4, unsuccessful first command and repair excerpts | Boot restored; root partition mounted |
+| [Access-control testing](projects/01-linux-cli-permissions.md#actual-access-control-test-december-2026) | Actual `Permission denied` output for cross-department access | Verified deny cases and permitted Finance operation |
+| [Unexpected package prompt](projects/04-mini-pc-inventory-maintenance.md#actual-maintenance-issue-unexpected-package-configuration-prompt) | Actual `Configuring myst` dialog | Unwanted package later removed; host maintained and rebooted |
+| [Network diagnostics](projects/05-ssh-scp-and-networking.md#actual-network-validation-december-2026) | Gateway and internet pings with 0% packet loss; DNS response | Connectivity and name resolution verified at test time |
+| [Configuration backup](projects/02-configuration-backup.md#actual-directory-and-configuration-evidence) | Actual `ls -R` and configuration output | Original and backup locations verified |
 
 ## Technical skills demonstrated
 
@@ -36,7 +48,7 @@ flowchart LR
 
 ## Next milestones
 
-- [ ] Validate backup restoration, network configuration and host services.
+- [ ] Validate backup restoration, remaining network checks and host services.
 - [ ] Verify SSH authentication and harden remote access.
 - [ ] Deploy Docker and Docker Compose services.
 - [ ] Test persistent storage and troubleshoot container issues.
