@@ -24,6 +24,33 @@ tree -L 2
 ls -l docker/compose.yaml backups/compose.yaml.bak
 ```
 
+## Actual directory and configuration evidence
+
+The recorded `ls -R` command from the practice directory showed the following relevant entries (unrelated entries omitted):
+
+```console
+$ ls -R
+.:
+backups  configs  containers  docker  logs  scripts
+
+./backups:
+compose.yaml.bak  configs  server.conf.bak
+
+./docker:
+compose.yaml
+```
+
+A separate terminal screenshot shows the actual practice configuration entered:
+
+```console
+$ cat compose.yaml
+services
+  web:
+    image: nginx
+```
+
+The screenshot's top-level `services` line has no visible colon. This is preserved as captured, not silently corrected or presented as valid Compose YAML. File presence is verified; YAML validation and execution were not part of this exercise.
+
 ## Next verification: non-destructive restore
 
 These steps are a proposed follow-up, not a claim of work already performed. Use an isolated directory rather than overwriting a working file.
