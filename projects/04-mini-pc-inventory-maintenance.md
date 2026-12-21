@@ -29,6 +29,32 @@ Network identifiers, account names and device-specific identifiers are intention
 - Performed Ubuntu package maintenance and upgrade.
 - Verified package integrity and successfully rebooted the machine.
 
+## Actual maintenance issue: unexpected package configuration prompt
+
+While installing the `tree` utility during Linux practice, an unexpected package configuration screen appeared. The saved screenshot shows the following headings / message:
+
+```text
+Package configuration
+Configuring myst
+You have to accept terms and conditions to install this software
+```
+
+The dialog was for Mysterium (not the `tree` utility). This was an unexpected installation/configuration prompt, not a documented APT error code. The screenshot alone does not establish why the existing package was being configured.
+
+**Resolution:** Mysterium was subsequently removed, Ubuntu was upgraded, package integrity was verified, and the machine rebooted successfully, as recorded in the homelab maintenance notes. The exact removal/upgrade transcript is not available.
+
+**Lesson learned:** Read unfamiliar package configuration prompts before continuing. Identify pending package operations and review changes rather than blindly accepting an unrelated service's terms.
+
+## Actual storage baseline
+
+The post-recovery desktop terminal photograph includes this selected line from `df -h`:
+
+```text
+/dev/sda9  36G  16G  19G  45%  /
+```
+
+This dated observation explains why root partition capacity should be tracked before adding containers and backups. It is not a current free-space reading.
+
 ## Representative verification commands
 
 These commands are a safe reference for refreshing the baseline; they are not presented as a historical terminal transcript.
