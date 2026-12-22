@@ -44,7 +44,7 @@ SSH has been exercised and UFW has been verified in prior lab work; Samba and th
 
 - [Deployment roadmap and acceptance criteria](roadmap.md) — progress and testable milestones.
 - [Infrastructure preparation](infrastructure-baseline.md) — inventory, validation and the initial implementation procedure.
-- [Identity and access management](identity-access-management.md) — verified departmental isolation and group inheritance; collaboration follow-up.
+- [Identity and access management](identity-access-management.md) — verified departmental isolation, group inheritance and same-department shared editing.
 - [Troubleshooting journal](troubleshooting.md) — actual observed results and open incidents.
 - [Lab documentation template](lab-template.md) — reusable format for upcoming service deployments.
 
