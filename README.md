@@ -16,6 +16,14 @@ flowchart LR
     B -. Planned .-> D[Monitoring and backups]
 ```
 
+## Featured project: Enterprise IT Homelab Capstone
+
+**In progress — infrastructure preparation.** Building a simulated small-business IT environment with departmental access control, Samba, containerized services, monitoring, helpdesk, backups, security and automation. Prior lab evidence is distinguished from pending capstone deployment and acceptance tests.
+
+- [Capstone overview and architecture](capstone/README.md)
+- [Deployment roadmap and acceptance criteria](capstone/roadmap.md)
+- [Troubleshooting journal](capstone/troubleshooting.md)
+
 ## Projects
 
 | Project | Status | Skills |
