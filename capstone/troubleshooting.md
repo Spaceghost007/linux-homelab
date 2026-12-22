@@ -1,6 +1,6 @@
 # Troubleshooting journal
 
-These incident notes are based on actual terminal screenshots and user-confirmed results from the foundational homelab. Selected excerpts are transcribed, with live network details and identifiers replaced. Cases that are not conclusively resolved remain open or unconfirmed.
+These incident notes are based on actual terminal screenshots and user-confirmed results from the foundational homelab and capstone. Selected excerpts are transcribed, with live network details and identifiers replaced. Cases that are not conclusively resolved remain open or unconfirmed.
 
 ## INC-001 — SSH public key rejected after rebuild
 
@@ -115,3 +115,48 @@ If a test server is running, confirm a local HTTP response on its configured bin
 **Acceptance criteria:** Record a successful permitted connection while the server is listening; verify the blocked case with the rule absent; remove the temporary rule and stop the test service. Include the sanitized packet evidence to distinguish service availability from firewall filtering.
 
 **Skills:** Firewall policy, listening sockets, client/server testing, TCP packet interpretation and root-cause analysis.
+
+## INC-004 — SMB client and shell commands
+
+**Resolved · December 22, 2026.** I wanted to create a directory and upload a test file as Alice. I initially created `alice-test` inside the local project folder. During a separate interactive SMB attempt, the following messages appeared.
+
+```text
+NT_STATUS_NO_SUCH_FILE listing \mkdir
+putting file /tmp/access-test.txt as \ls
+NT_STATUS_NO_SUCH_FILE listing \-l
+```
+
+The IT share contained a 26-byte file named `ls`. That filename matched the next command I had pasted. The messages suggested the interactive client treated part of the pasted text as arguments. I also tried a Linux `ls -l` command at the SMB prompt.
+
+I returned to Bash, passed the SMB operations explicitly and named the upload destination.
+
+```bash
+smbclient //localhost/IT -U alice -c 'mkdir alice-test; ls'
+smbclient //localhost/IT -U alice -c 'put /tmp/access-test.txt access-test.txt; ls'
+```
+
+I removed the accidental upload after identifying it. The server listing showed `alice-test/` and `access-test.txt`. James later downloaded the file and read the expected text. [Access test results](samba.md#access-test-results)
+
+### Other prompts that changed the diagnosis
+
+| Symptom | What I checked or changed |
+|---|---|
+| Bash returned `No such file or directory` for an `smb://` address | Used `smbclient //[SERVER]/IT -U alice` at the shell. The SMB prompt confirmed the connection. |
+| Local `ls` returned `Permission denied` on the IT directory | Checked group membership and used `sudo ls -la` for the administrative inspection. Left access restrictions intact. |
+| `Ctrl+Z` printed `Stopped` | `fg` resumed the suspended job. For a normal disconnect, enter `exit` at the SMB prompt. The last capture showed another suspension. |
+
+## INC-005 — Backup script path
+
+**Resolved · December 22, 2026.** I ran the syntax check from inside the scripts directory. The relative path included the directory twice.
+
+```console
+$ bash -n scripts/backup.sh
+bash: scripts/backup.sh: No such file or directory
+$ ls -l
+-rw-rw-r-- 1 [ADMIN] [GROUP] 1309 Dec 22 01:58 backup.sh
+$ bash -n backup.sh
+$ echo "Exit code: $?"
+Exit code: 0
+```
+
+I changed the mode to `750`, ran `sudo ./backup.sh` and cross-checked the timestamped directory against the [backup log](backups.md#scripted-run). Checking the working directory first saved me from recreating a valid script.

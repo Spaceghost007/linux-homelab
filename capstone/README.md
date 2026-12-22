@@ -1,6 +1,8 @@
 # Enterprise IT Homelab Capstone
 
-**Status:** In progress — infrastructure baseline and identity/access validation.
+**Current results** · Department permissions and all six Samba access tests passed. I verified remote IT access from Windows and ran a Bash backup with a checksum comparison. Scheduled runs and recovery testing remain open.
+
+[Access matrix](samba.md#access-test-results) · [Backup results](backups.md) · [Bash source](scripts/backup.sh) · [Deployment tracker](roadmap.md)
 
 A hands-on systems administration project simulating the IT infrastructure of a small business with IT and Finance departments. The objective is to build, operate, secure and recover shared services on a dedicated Linux host, then verify them from a Windows workstation.
 
@@ -19,7 +21,9 @@ This is a personal learning environment, not a production deployment or professi
 
 Services will be introduced incrementally to fit the host's available resources. The design is intentionally single-host; hardware redundancy and high availability are outside the current scope.
 
-## Target architecture
+## Architecture
+
+Solid lines show services used in the lab. Dotted lines show planned work.
 
 ```mermaid
 flowchart TD
@@ -34,17 +38,20 @@ flowchart TD
     C -. Planned .-> G[GLPI helpdesk]
     C -. Planned .-> M[Uptime Kuma]
     H -. Planned .-> D[Internal DNS service]
-    H -. Planned .-> B[Backup and recovery]
-    H -. Planned .-> A[Bash and Ansible]
+    H --> B[Bash and rsync on local SSD]
+    B -. Planned .-> R[Off-host copy and restore drill]
+    H -. Planned .-> A[Ansible]
 ```
 
-SSH has been exercised and UFW has been verified in prior lab work; Samba and the additional permanent services are planned, not yet deployed as part of the capstone.
+I checked the SSH authentication logs, confirmed that Samba was listening on TCP 445 and reviewed UFW rules for ports 22 and 445. I used a Windows client to test remote file access and local SMB clients to test each department’s permissions.
 
 ## Project documentation
 
 - [Deployment roadmap and acceptance criteria](roadmap.md) — progress and testable milestones.
 - [Infrastructure preparation](infrastructure-baseline.md) — inventory, validation and the initial implementation procedure.
 - [Identity and access management](identity-access-management.md) — verified departmental isolation, group inheritance and same-department shared editing.
+- [Samba file server](samba.md) — effective configuration, authorized writes, denied connections and Windows session verification.
+- [Local backup automation](backups.md) — manual and scripted runs, metadata comparison and log excerpts.
 - [Troubleshooting journal](troubleshooting.md) — actual observed results and open incidents.
 - [Lab documentation template](lab-template.md) — reusable format for upcoming service deployments.
 
@@ -62,7 +69,7 @@ The previous exercises are foundational evidence, not proof that every control i
 
 ## Safety and documentation
 
-Keep services on the trusted LAN; do not configure internet-facing port forwarding for this project. Before committing screenshots, logs or configuration examples, replace live network details, machine identifiers, account names, credentials, tokens and any private data. Keep raw packet captures and backups off the public repository. Record actual outcomes separately from expected outputs and never invent evidence.
+Keep services on the trusted LAN; do not configure internet-facing port forwarding for this project. Before committing screenshots, logs or configuration examples, replace live network details, machine identifiers, personal account names, credentials, tokens and any private data. Keep raw packet captures and backups off the public repository. Record actual outcomes separately from expected outputs and never invent evidence.
 
 ## Project success criteria
 

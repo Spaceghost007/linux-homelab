@@ -1,6 +1,6 @@
 # Stage 2 — Identity and access management
 
-**Status:** Completed — departmental isolation, membership, group inheritance and test-file collaboration verified. Future Samba file-creation defaults will be tested in Stage 3.
+**Status:** Completed — departmental isolation, membership, group inheritance and test-file collaboration verified. [Stage 3](samba.md) confirms the SMB creation defaults and cross-department restrictions.
 
 ## Business requirement
 
@@ -101,7 +101,7 @@ sudo -u alice cat /srv/homelab/it/capstone-alice.txt
 IT collaboration test
 ```
 
-The same-department write test passed after enabling group write. Only the disposable test file was changed; future group-write defaults and repeat negative tests will be verified during Samba configuration.
+The same-department write test passed after enabling group write. Only the disposable test file was changed. Later Samba uploads in both shares showed mode 0660. James also read Alice’s uploaded file through SMB. The append test above ran locally on Ubuntu.
 
 ## Skills demonstrated
 

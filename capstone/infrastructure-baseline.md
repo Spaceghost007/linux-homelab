@@ -1,6 +1,6 @@
 # Stage 1 — Infrastructure preparation
 
-**Status:** In progress. The commands in the implementation section are the procedure for the new capstone baseline, not a record that they have already been run.
+**Baseline in progress.** The table below tracks the evidence collected so far. The procedure also includes checks that still need to be run.
 
 ## Business requirements
 
@@ -26,6 +26,10 @@ The employee names are fictional lab identities. The personal administrative acc
 | Departments | IT and Finance groups and directories tested in the earlier lab; recheck current state |
 
 These facts are historical observations, not current live measurements.
+
+## December 22 update
+
+The project workspace contained `configs/`, `docs/`, `evidence/` and `scripts/`. I verified [department membership](identity-access-management.md), [Samba and the LAN rules](samba.md#service-and-network-checks), and the [storage available for backups](backups.md#storage-and-access).
 
 ## Implementation procedure
 
@@ -82,12 +86,12 @@ The IP shown here is a documentation-only example, not the live lab address. Use
 
 | Validation | Expected | Observed in current capstone |
 |---|---|---|
-| Host inventory | Ubuntu host and expected capacity | Pending |
-| Active interface and route | Valid LAN address and default route | Pending |
-| Firewall | Active with required narrow access rules | Pending |
-| SSH TCP connectivity | Successful client TCP test | Pending |
+| Host inventory | Ubuntu host and expected capacity | Disk verified at 223.6 GiB with 193G free on ext4. Fresh OS/kernel and memory readings pending. |
+| Active interface and route | Valid LAN address and default route | LAN address and Windows SMB path confirmed. Refresh interface and default route. |
+| Firewall | Active with required narrow access rules | Incoming deny with TCP 22 and 445 allowed from the trusted IPv4 subnet |
+| SSH TCP connectivity | Successful client TCP test | Earlier TCP 22 success recorded. Fresh post-reload test pending. |
 | SSH authentication | Successful authorized login | Verified: server logs show accepted public-key authentication and sessions opened; fresh reconnect after manager reload pending |
-| Department groups | IT and Finance present | Verified as directory/file owning groups; explicit membership audit pending |
+| Department groups | IT and Finance present | Verified with getent. IT includes Alice and James. Finance includes Bob. |
 | Directory permissions | Intended owners/groups and mode | Verified: both departmental directories mode 2770; authorized file creation and cross-department denial passed |
 
 ### SSH service audit — recorded evidence
@@ -104,4 +108,4 @@ session opened for user [LAB-ADMIN] ...
 
 The running service was socket-triggered, and multiple successful public-key authentication events were recorded. The service unit was marked disabled, which does not by itself indicate failed startup when socket activation is used. The screenshot also displayed a warning that SSH unit definitions had changed on disk. A subsequent screenshot confirmed `systemctl is-active ssh.socket` returned `active` and `systemctl is-enabled ssh.socket` returned `enabled`. The manager reload and a fresh client reconnect have not been independently verified. No SSH password authentication or startup policy change is claimed.
 
-See the [identity and access management lab](identity-access-management.md) for departmental access test results. Next: complete the remaining collaboration verification and baseline checks before deploying Samba. Record results and reviewed configuration changes before marking the milestone complete.
+See the [identity and access management lab](identity-access-management.md) for departmental access test results. The file server is running. Complete the remaining inventory, reconnect and service review checks before closing the baseline.

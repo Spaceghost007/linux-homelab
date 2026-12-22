@@ -1,72 +1,56 @@
-# Linux Homelab | Systems Administration Portfolio
+# Linux homelab | Systems administration portfolio
 
-Hands-on Linux systems administration, networking, security and troubleshooting projects. This is an ongoing personal homelab documenting practical work toward IT Support and Junior Systems Administrator roles.
+I run a small-business IT lab on a dedicated Ubuntu mini PC. I use a Windows workstation to test what employees can do, then check the Linux service logs, file ownership and network connections to explain the results.
 
-## Homelab environment
+**Featured project · [Enterprise IT homelab](capstone/README.md)**
 
-**Dedicated Ubuntu host:** Lenovo ThinkCentre M93p · Intel Core i5-4570T · 8 GB RAM · approximately 224 GB physical storage.
+I configured IT and Finance shares for three lab users. All **six SMB access tests** matched the policy. I also wrote a Bash script that copied both departments to a timestamped local directory and verified the files with rsync.
 
-The lab started with foundational Linux exercises and progressed to a dedicated physical mini PC for Linux administration and networking. Docker, service monitoring, backup recovery and security hardening are planned next.
+[Access tests](capstone/samba.md#access-test-results) · [Backup script](capstone/scripts/backup.sh) · [Verification log](capstone/backups.md#scripted-run) · [Troubleshooting journal](capstone/troubleshooting.md)
+
+## Skills demonstrated
+
+| Area | What I did | Evidence |
+|---|---|---|
+| Linux administration | Managed files and permissions, inventoried a physical host, maintained APT packages and verified a reboot. | [Command line](projects/01-linux-cli-permissions.md) · [Host maintenance](projects/04-mini-pc-inventory-maintenance.md) |
+| IT support and recovery | Diagnosed a boot failure from an initramfs prompt, worked through filesystem repairs and verified the root partition mounted after startup. | [Ubuntu recovery case](projects/03-ubuntu-recovery.md) |
+| Networking | Checked Wi-Fi, DHCP routing and DNS over UDP/TCP. Used ARP, ICMP and a TCP handshake to investigate intermittent connectivity. | [Connectivity tests](projects/05-ssh-scp-and-networking.md) · [Packet analysis](capstone/troubleshooting.md#inc-002--intermittent-local-network-reachability) |
+| Remote administration | Recovered SSH key access after a rebuild, checked authentication logs and socket activation, and transferred files with SCP. | [SSH audit](capstone/infrastructure-baseline.md#ssh-service-audit--recorded-evidence) · [SCP](projects/05-ssh-scp-and-networking.md) |
+| Identity and permissions | Audited group membership, tested directory isolation and used setgid plus group-write permissions for collaboration. | [Local permission tests](capstone/identity-access-management.md) |
+| File services and firewall | Configured Samba, checked systemd and TCP 445, verified LAN-scoped UFW rules, and matched Windows access to a server-side SMB session. | [Samba deployment](capstone/samba.md) |
+| Backups and Bash | Progressed from copying configuration files to scripted backups with timestamps, logs, checksum comparison and error handling. | [First backup](projects/02-configuration-backup.md) · [rsync results](capstone/backups.md) |
+
+## How I tested access
+
+Alice and James share IT files. Bob works in Finance. I tested each account against **both** shares, including attempts that should fail. James downloaded a file Alice created and read the expected text. Samba denied his attempt to open Finance.
+
+| Lab account | IT share | Finance share |
+|---|---|---|
+| Alice | Created a directory and uploaded a file | Denied |
+| James | Downloaded and read Alice’s file | Denied |
+| Bob | Denied | Uploaded a file |
+
+These six checks ran with `smbclient` on Ubuntu. I also opened the IT share from Windows and confirmed Alice’s remote session with `smbstatus`.
+
+## Lab environment
+
+Lenovo ThinkCentre M93p · Intel Core i5-4570T · 8 GB RAM · 223.6 GiB SSD · Ubuntu with ext4 · Windows client on the same LAN
 
 ```mermaid
 flowchart LR
-    A[Client computer] -- Trusted LAN --> B[Ubuntu mini PC]
-    A <-- SCP file transfer --> B
-    B -. Planned .-> C[Docker services]
-    B -. Planned .-> D[Monitoring and backups]
+    W[Windows client] -->|SSH and SMB| U[Ubuntu host with UFW]
+    U --> S[Samba]
+    S --> I[IT files]
+    S --> F[Finance files]
+    I --> B[Bash and rsync]
+    F --> B
+    B --> D[Verified copies on the same SSD]
 ```
 
-## Featured project: Enterprise IT Homelab Capstone
+## What remains
 
-**In progress — infrastructure preparation.** Building a simulated small-business IT environment with departmental access control, Samba, containerized services, monitoring, helpdesk, backups, security and automation. Prior lab evidence is distinguished from pending capstone deployment and acceptance tests.
+The backup script passed a manual run. Scheduling, retention, an isolated restore and a copy on separate storage remain open. A same-disk backup cannot recover data after failure of that disk. Container services, monitoring and further hardening are on the [capstone roadmap](capstone/roadmap.md).
 
-- [Capstone overview and architecture](capstone/README.md)
-- [Deployment roadmap and acceptance criteria](capstone/roadmap.md)
-- [Troubleshooting journal](capstone/troubleshooting.md)
+[All lab milestones](docs/roadmap.md) · [Incident notes and open investigations](capstone/troubleshooting.md)
 
-## Projects
-
-| Project | Status | Skills |
-|---|---|---|
-| [Linux CLI, filesystem and permissions](projects/01-linux-cli-permissions.md) | Completed | Bash, navigation, chmod, directory structure |
-| [Configuration-file backup](projects/02-configuration-backup.md) | Completed: copy and location verification | File management, backup organization |
-| [Ubuntu filesystem recovery](projects/03-ubuntu-recovery.md) | Completed | Troubleshooting, boot recovery |
-| [Mini PC inventory and maintenance](projects/04-mini-pc-inventory-maintenance.md) | Completed | System inventory, APT, package integrity, reboot validation |
-| [SSH/SCP and networking](projects/05-ssh-scp-and-networking.md) | SCP and network checks verified; hardening in progress | Secure file transfer, DNS, connectivity, DHCP |
-
-## Featured troubleshooting and validation
-
-These project write-ups now include selected actual command outputs and errors transcribed from saved lab screenshots.
-
-| Case | Evidence | Outcome |
-|---|---|---|
-| [Ubuntu boot recovery](projects/03-ubuntu-recovery.md) | Filesystem inconsistency, `fsck` status 4, unsuccessful first command and repair excerpts | Boot restored; root partition mounted |
-| [Access-control testing](projects/01-linux-cli-permissions.md#actual-access-control-test-december-2026) | Actual `Permission denied` output for cross-department access | Verified deny cases and permitted Finance operation |
-| [Unexpected package prompt](projects/04-mini-pc-inventory-maintenance.md#actual-maintenance-issue-unexpected-package-configuration-prompt) | Actual `Configuring myst` dialog | Unwanted package later removed; host maintained and rebooted |
-| [Network diagnostics](projects/05-ssh-scp-and-networking.md#actual-network-validation-december-2026) | Gateway and internet pings with 0% packet loss; DNS response | Connectivity and name resolution verified at test time |
-| [Configuration backup](projects/02-configuration-backup.md#actual-directory-and-configuration-evidence) | Actual `ls -R` and configuration output | Original and backup locations verified |
-
-## Technical skills demonstrated
-
-- Linux filesystem navigation, file management and permissions.
-- Ubuntu troubleshooting and successful system recovery.
-- Physical host inventory and resource assessment.
-- Package installation, updates, software removal and integrity checks.
-- SCP file transfer and verification.
-
-## Next milestones
-
-- [ ] Validate backup restoration, remaining network checks and host services.
-- [ ] Verify SSH authentication and harden remote access.
-- [ ] Deploy Docker and Docker Compose services.
-- [ ] Test persistent storage and troubleshoot container issues.
-- [ ] Implement monitoring, off-host backups and recovery drills.
-- [ ] Verify security controls and service recovery after reboot.
-
-See the [full progress roadmap](docs/roadmap.md) for verification criteria.
-
-## How this portfolio is maintained
-
-Project notes distinguish completed work from proposed exercises, and recorded outcomes from example commands. Sensitive network information and credentials are excluded. Where original terminal evidence is unavailable, the write-up states that limitation rather than inventing a transcript.
-
-This portfolio represents personal hands-on lab experience, not paid systems administration employment.
+This portfolio documents personal lab experience for IT support and junior systems administration. Evidence includes selected terminal output and test results. I omit private network details, personal account identifiers and credentials. Alice, James and Bob are fictional lab users.

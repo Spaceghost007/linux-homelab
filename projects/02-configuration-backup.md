@@ -67,4 +67,4 @@ A successful `cmp` confirms the restored copy matches the backup. A difference f
 
 ## Outcome and skills
 
-The original file and backup were both confirmed present. This demonstrates basic configuration-file protection, directory organization and verification. The backup was on the same host; off-host backups, checksums and a tested restore remain future work.
+The original file and backup were both confirmed present. This demonstrates basic configuration-file protection, directory organization and verification. The configuration-file restore and checksum test remain open. A separate [departmental backup lab](../capstone/backups.md) later verified a local copy with rsync checksums.

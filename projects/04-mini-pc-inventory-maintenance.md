@@ -53,7 +53,7 @@ The post-recovery desktop terminal photograph includes this selected line from `
 /dev/sda9  36G  16G  19G  45%  /
 ```
 
-This dated observation explains why root partition capacity should be tracked before adding containers and backups. It is not a current free-space reading.
+This dated observation explains why root partition capacity should be tracked before adding containers and backups. After a fresh installation, the [capstone storage check](../capstone/backups.md#storage-and-access) showed a different root partition, `/dev/sda2`, with 193G available.
 
 ## Representative verification commands
 

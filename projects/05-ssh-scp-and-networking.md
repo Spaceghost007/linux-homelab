@@ -13,7 +13,7 @@ Operate a Linux host remotely and transfer files using secure copy (SCP) rather 
 - Confirmed that the transfer worked and verified its result.
 - Confirmed that the router supports IP reservations. This records a capability of the router, not proof that a reservation was applied or tested.
 
-A working SCP transfer demonstrates an authenticated SSH transport. The exact authentication method and server firewall settings have not been independently documented here.
+The original SCP test did not capture the authentication method. Later [server logs](../capstone/infrastructure-baseline.md#ssh-service-audit--recorded-evidence) confirmed SSH public-key authentication. The [firewall review](../capstone/samba.md#service-and-network-checks) recorded trusted-subnet rules for SSH and SMB.
 
 ## Reproduction / demonstration
 
@@ -97,11 +97,11 @@ These results verify local connectivity, external IPv4 reachability and DNS look
 
 DHCP assigns addresses to clients; a DHCP reservation makes a chosen client receive a consistent address without requiring a manual static configuration on that client. DNS resolves hostnames to addresses. Remote connectivity should be tested after an address change.
 
-## Remaining work
+## Verification checklist
 
-- [ ] Capture redacted evidence of SSH service status and successful client login.
-- [ ] Confirm the authentication method, then configure and test passphrase-protected key authentication before changing password-login settings.
-- [ ] Review firewall scope and verify trusted-LAN access.
+- [x] Capture redacted evidence of SSH service status and successful client login.
+- [ ] Confirm key passphrase protection and test a fresh connection after the pending manager reload before changing password-login settings.
+- [x] Review firewall scope and verify trusted-LAN access.
 - [ ] If a reservation is configured, reconnect and verify the assigned address.
 - [ ] Capture a new transfer's matching checksums.
 
