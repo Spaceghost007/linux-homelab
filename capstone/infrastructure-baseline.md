@@ -87,8 +87,8 @@ The IP shown here is a documentation-only example, not the live lab address. Use
 | Firewall | Active with required narrow access rules | Pending |
 | SSH TCP connectivity | Successful client TCP test | Pending |
 | SSH authentication | Successful authorized login | Verified: server logs show accepted public-key authentication and sessions opened; fresh reconnect after manager reload pending |
-| Department groups | IT and Finance present | Pending |
-| Directory permissions | Intended owners/groups and mode | Pending |
+| Department groups | IT and Finance present | Verified as directory/file owning groups; explicit membership audit pending |
+| Directory permissions | Intended owners/groups and mode | Verified: both departmental directories mode 2770; authorized file creation and cross-department denial passed |
 
 ### SSH service audit — recorded evidence
 
@@ -102,6 +102,6 @@ Accepted publickey for [LAB-ADMIN] from [CLIENT-IP] ...
 session opened for user [LAB-ADMIN] ...
 ```
 
-The running service was socket-triggered, and multiple successful public-key authentication events were recorded. The service unit was marked disabled, which does not by itself indicate failed startup when socket activation is used. The screenshot also displayed a warning that SSH unit definitions had changed on disk. Follow-up: reload systemd unit definitions locally, check `ssh.socket` active/enabled state and verify a fresh client reconnect. These follow-up checks have not yet been reported. No SSH password authentication or startup policy change is claimed.
+The running service was socket-triggered, and multiple successful public-key authentication events were recorded. The service unit was marked disabled, which does not by itself indicate failed startup when socket activation is used. The screenshot also displayed a warning that SSH unit definitions had changed on disk. A subsequent screenshot confirmed `systemctl is-active ssh.socket` returned `active` and `systemctl is-enabled ssh.socket` returned `enabled`. The manager reload and a fresh client reconnect have not been independently verified. No SSH password authentication or startup policy change is claimed.
 
-Next: revalidate departmental access and deploy Samba. Record results and reviewed configuration changes before marking the milestone complete.
+See the [identity and access management lab](identity-access-management.md) for departmental access test results. Next: complete the remaining collaboration verification and baseline checks before deploying Samba. Record results and reviewed configuration changes before marking the milestone complete.
