@@ -1,0 +1,74 @@
+# Enterprise IT Homelab Capstone
+
+**Status:** In progress — infrastructure baseline and validation.
+
+A hands-on systems administration project simulating the IT infrastructure of a small business with IT and Finance departments. The objective is to build, operate, secure and recover shared services on a dedicated Linux host, then verify them from a Windows workstation.
+
+This is a personal learning environment, not a production deployment or professional employment.
+
+## Environment
+
+| Component | Role |
+|---|---|
+| Lenovo ThinkCentre M93p | Dedicated Ubuntu infrastructure host |
+| Intel Core i5-4570T, 8 GB RAM | Host compute resources |
+| Kingston 240 GB SATA SSD | Local system and application storage |
+| Ubuntu | Linux host OS; fresh installation completed |
+| Lenovo ThinkPad T490s | Windows client for remote administration and access tests |
+| Trusted local network | Private lab connectivity; addresses and device identifiers redacted |
+
+Services will be introduced incrementally to fit the host's available resources. The design is intentionally single-host; hardware redundancy and high availability are outside the current scope.
+
+## Target architecture
+
+```mermaid
+flowchart TD
+    W[Windows workstation]
+    L[Trusted local network]
+    H[Ubuntu infrastructure host]
+    W --> L --> H
+    H --> S[SSH and Samba]
+    H --> F[UFW and security controls]
+    H -. Planned .-> C[Docker and Compose]
+    C -. Planned .-> N[Nginx intranet]
+    C -. Planned .-> G[GLPI helpdesk]
+    C -. Planned .-> M[Uptime Kuma]
+    H -. Planned .-> D[Internal DNS service]
+    H -. Planned .-> B[Backup and recovery]
+    H -. Planned .-> A[Bash and Ansible]
+```
+
+SSH has been exercised and UFW has been verified in prior lab work; Samba and the additional permanent services are planned, not yet deployed as part of the capstone.
+
+## Project documentation
+
+- [Deployment roadmap and acceptance criteria](roadmap.md) — progress and testable milestones.
+- [Infrastructure preparation](infrastructure-baseline.md) — inventory, validation and the initial implementation procedure.
+- [Troubleshooting journal](troubleshooting.md) — actual observed results and open incidents.
+- [Lab documentation template](lab-template.md) — reusable format for upcoming service deployments.
+
+## Prior practical work
+
+The capstone builds on evidence from the existing portfolio:
+
+- [Linux CLI and departmental permissions](../projects/01-linux-cli-permissions.md)
+- [Configuration-file backup](../projects/02-configuration-backup.md)
+- [Ubuntu recovery](../projects/03-ubuntu-recovery.md)
+- [Host inventory and maintenance](../projects/04-mini-pc-inventory-maintenance.md)
+- [SSH, SCP and networking](../projects/05-ssh-scp-and-networking.md)
+
+The previous exercises are foundational evidence, not proof that every control is currently installed or compliant after the Ubuntu reinstall. Revalidate before recording capstone completion.
+
+## Safety and documentation
+
+Keep services on the trusted LAN; do not configure internet-facing port forwarding for this project. Before committing screenshots, logs or configuration examples, replace live network details, machine identifiers, account names, credentials, tokens and any private data. Keep raw packet captures and backups off the public repository. Record actual outcomes separately from expected outputs and never invent evidence.
+
+## Project success criteria
+
+- Departmental employees can access authorized shares but cannot access other departments' restricted resources.
+- Approved services are reachable from the Windows workstation; unauthorized access tests fail as intended.
+- Container applications can be deployed reproducibly and preserve required data.
+- Monitoring detects a controlled failure and recovery.
+- Backups are restored and verified in an isolated location.
+- Security configuration, troubleshooting steps and verification results are documented.
+- The infrastructure can be recovered after a controlled reboot.
