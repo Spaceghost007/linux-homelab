@@ -5,7 +5,7 @@ Check a milestone only after its acceptance evidence is recorded. Earlier practi
 | Stage | Scope | Current status | Acceptance evidence |
 |---|---|---|---|
 | 1 | Infrastructure preparation | In progress | Current host inventory, address/route, free disk/RAM, SSH login, services and firewall baseline |
-| 2 | Identity and access management | Directory isolation, setgid inheritance and shared editing verified; direct membership audit pending | Correct group membership, positive/negative file permissions tests and shared-file editing |
+| 2 | Identity and access management | Completed — department membership, isolation, group inheritance and shared editing verified | Correct group membership, positive/negative file permissions tests and shared-file editing |
 | 3 | Enterprise file server | Planned | Samba configuration validated; IT and Finance shares mapped; authorized writes and denied cross-department access |
 | 4 | Container infrastructure | Planned | Docker test container; Compose deployment; volume persistence; restart verification |
 | 5 | Network services | Planned | Internal DNS resolves selected lab names; Nginx returns expected HTTP response from approved client |
@@ -23,7 +23,7 @@ Check a milestone only after its acceptance evidence is recorded. Earlier practi
 - [ ] Verify listening services and firewall rules.
 - [x] Verify department directories, authorized file creation, cross-department denial and group inheritance.
 - [x] Verify authorized shared-file editing.
-- [ ] Record explicit group membership output.
+- [x] Record explicit group membership output.
 - [ ] Close the open TCP/8080 troubleshooting case (or explicitly defer it with a documented reason).
 - [ ] Validate router reservation if configured; support alone is not proof of an applied reservation.
 - [ ] Begin Samba only after the baseline and access requirements are confirmed.
