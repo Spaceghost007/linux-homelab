@@ -1,6 +1,6 @@
 # Stage 2 — Identity and access management
 
-**Status:** Departmental access isolation and group inheritance verified. Explicit current group membership output and shared-file editing verification remain pending.
+**Status:** Departmental access isolation and group inheritance verified. Same-department editing verified on a test file. Explicit current group membership output and future Samba file-creation defaults remain pending.
 
 ## Business requirement
 
@@ -72,22 +72,25 @@ Setgid inheritance worked. However, the created files have mode 0644, so group m
 | James lists Finance directory | Permission denied | Pass |
 | Newly created files inherit group | Correct group on all three test files | Pass |
 | Direct membership audit with id | Not in the current screenshot | Pending |
-| Same-department editing | Created files lack group write bit | Pending |
+| Same-department editing | James appended to Alice's test file after mode changed to 0660; Alice read the text | Pass |
 
 ## Follow-up exercise — shared file collaboration
 
-The following are proposed commands, not historical results. Restrict the permission change to the disposable test file.
+The permission change and same-department edit were verified in a follow-up screenshot. The direct membership audit is still pending; the following commands and output are the observed collaboration test.
 
 ```bash
-id alice
-id james
-id bob
 sudo chmod 660 /srv/homelab/it/capstone-alice.txt
 sudo -u james sh -c 'echo "IT collaboration test" >> /srv/homelab/it/capstone-alice.txt'
 sudo -u alice cat /srv/homelab/it/capstone-alice.txt
 ```
 
-Expected: James can append to Alice's test file after enabling group write; Alice reads the added line. Verify the cross-department denial remains intact. This changes one test file only; future group-write defaults will be addressed and tested during Samba configuration.
+**Observed output:**
+
+```text
+IT collaboration test
+```
+
+The same-department write test passed after enabling group write. Only the disposable test file was changed; future group-write defaults and repeat negative tests will be verified during Samba configuration.
 
 ## Skills demonstrated
 
