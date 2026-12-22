@@ -5,7 +5,7 @@ Check a milestone only after its acceptance evidence is recorded. Earlier practi
 | Stage | Scope | Current status | Acceptance evidence |
 |---|---|---|---|
 | 1 | Infrastructure preparation | In progress | Current host inventory, address/route, free disk/RAM, SSH login, services and firewall baseline |
-| 2 | Identity and access management | Prior lab exercises completed; revalidation pending | Correct group membership and positive/negative file permissions tests |
+| 2 | Identity and access management | Directory isolation and setgid inheritance verified; direct membership and shared editing checks pending | Correct group membership, positive/negative file permissions tests and shared-file editing |
 | 3 | Enterprise file server | Planned | Samba configuration validated; IT and Finance shares mapped; authorized writes and denied cross-department access |
 | 4 | Container infrastructure | Planned | Docker test container; Compose deployment; volume persistence; restart verification |
 | 5 | Network services | Planned | Internal DNS resolves selected lab names; Nginx returns expected HTTP response from approved client |
@@ -21,7 +21,8 @@ Check a milestone only after its acceptance evidence is recorded. Earlier practi
 - [ ] Record fresh host/resource/network inventory.
 - [ ] Confirm actual SSH authentication and connecting from Windows.
 - [ ] Verify listening services and firewall rules.
-- [ ] Confirm the departmental users, groups and share directories.
+- [x] Verify department directories, authorized file creation, cross-department denial and group inheritance.
+- [ ] Record explicit group membership output and verify authorized shared-file editing.
 - [ ] Close the open TCP/8080 troubleshooting case (or explicitly defer it with a documented reason).
 - [ ] Validate router reservation if configured; support alone is not proof of an applied reservation.
 - [ ] Begin Samba only after the baseline and access requirements are confirmed.
@@ -36,5 +37,7 @@ Check a milestone only after its acceptance evidence is recorded. Earlier practi
 - [ ] Capture and verify the DNS request and response in tcpdump.
 - [ ] Reconcile current HTTP server status with the current firewall configuration.
 - [ ] Save a test PCAP locally and read it back (do not publish the raw capture).
+
+See the [identity and access management lab](identity-access-management.md) for actual permission test evidence.
 
 See the [troubleshooting journal](troubleshooting.md) for observed evidence and limitations.
