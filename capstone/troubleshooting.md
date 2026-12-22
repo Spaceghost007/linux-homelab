@@ -4,7 +4,7 @@ These incident notes are based on actual terminal screenshots and user-confirmed
 
 ## INC-001 — SSH public key rejected after rebuild
 
-**Status:** Access restored (user confirmed); hardening verification pending.
+**Status:** Access restored and server log evidence of successful public-key authentication verified; hardening verification pending.
 
 **Symptom:** Windows SSH login failed with:
 
@@ -21,7 +21,7 @@ Permission denied
 
 **Investigation:** Checked the Windows key location and corrected path/quoting mistakes. Repaired the server's authorized-key setup. After reinstalling Ubuntu, the client encountered a new host key; a stale known-hosts entry was removed and the new key was accepted. The user subsequently reported that the configured `ssh homelab` alias worked.
 
-**Verification:** The user reported successful key acceptance and working alias/login. A fresh authentication transcript is still needed for capstone verification. Do not blindly remove a host key warning: verify the new server fingerprint through a trusted channel first.
+**Verification:** The user reported successful key acceptance and working alias/login. A later SSH service audit screenshot shows multiple `Accepted publickey` and `session opened` events from the client. This verifies recovery of key-based authentication. A fresh client reconnect after the pending systemd unit reload is still to be tested. Do not blindly remove a host key warning: verify the new server fingerprint through a trusted channel first.
 
 **Skills:** SSH public-key authentication, file permissions, client configuration, host trust, troubleshooting.
 
