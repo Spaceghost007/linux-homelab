@@ -1,6 +1,6 @@
 # Stage 2 — Identity and access management
 
-**Status:** Departmental access isolation and group inheritance verified. Same-department editing verified on a test file. Explicit current group membership output and future Samba file-creation defaults remain pending.
+**Status:** Completed — departmental isolation, membership, group inheritance and test-file collaboration verified. Future Samba file-creation defaults will be tested in Stage 3.
 
 ## Business requirement
 
@@ -59,6 +59,17 @@ Selected observed file entries (timestamps and sizes omitted):
 
 Setgid inheritance worked. However, the created files have mode 0644, so group members have read permission but no write permission on one another's files. The restricted directory prevents direct traversal by other departments under the tested policy. Directory write permission is not the same as file write permission.
 
+### Direct group membership audit
+
+Observed output from `getent group lab-it lab-finance` (numeric GIDs omitted):
+
+```text
+lab-it: Alice and James (alice,james)
+lab-finance: Bob (bob)
+```
+
+This confirms the intended lab group assignments.
+
 ## Acceptance test results
 
 | Test | Observed result | Status |
@@ -71,12 +82,12 @@ Setgid inheritance worked. However, the created files have mode 0644, so group m
 | Alice lists Finance directory | Permission denied | Pass |
 | James lists Finance directory | Permission denied | Pass |
 | Newly created files inherit group | Correct group on all three test files | Pass |
-| Direct membership audit with id | Not in the current screenshot | Pending |
+| Direct membership audit with getent | IT: alice,james; Finance: bob | Pass |
 | Same-department editing | James appended to Alice's test file after mode changed to 0660; Alice read the text | Pass |
 
 ## Follow-up exercise — shared file collaboration
 
-The permission change and same-department edit were verified in a follow-up screenshot. The direct membership audit is still pending; the following commands and output are the observed collaboration test.
+The permission change and same-department edit were verified in a follow-up screenshot. The following commands and output are the observed collaboration test.
 
 ```bash
 sudo chmod 660 /srv/homelab/it/capstone-alice.txt
